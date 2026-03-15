@@ -110,6 +110,8 @@
   .anchor-link.al-sustainability:hover { background: rgba(46,204,113,0.2); border-color: #2ECC71; }
   .anchor-link.al-sdg { border-color: rgba(255,214,0,0.4); }
   .anchor-link.al-sdg:hover { background: rgba(255,214,0,0.15); border-color: #FFD600; }
+  .anchor-link.al-wit { border-color: rgba(123,47,190,0.4); }
+  .anchor-link.al-wit:hover { background: rgba(123,47,190,0.2); border-color: #7B2FBE; }
 
   /* Header */
   header {
@@ -446,6 +448,21 @@
   .btn-label { line-height: 1.2; }
   .btn-sub { font-size: 0.72rem; font-weight: 600; opacity: 0.75; display: block; }
 
+  .wit-wrap {
+    width: 100%;
+    margin: 12px 0 40px;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+
+  .btn-wit {
+    width: 100%;
+    justify-content: center;
+    background: linear-gradient(135deg, #7B2FBE, #0A1628);
+    box-shadow: 0 8px 25px rgba(123,47,190,0.35);
+    border: 1.5px solid rgba(123,47,190,0.4);
+  }
+
   /* ===================== INNER PAGES ===================== */
   .inner-page {
     min-height: 100vh;
@@ -504,8 +521,78 @@
   #sdg .page-topbar { background: rgba(26,20,0,0.8); }
   #sdg .page-title-bar { color: var(--sun); }
 
-  /* Blank page content */
-  .blank-content {
+  /* WHAT IT TOOK PAGE */
+  #whatittook { background: linear-gradient(160deg, #100020 0%, #1e0a3c 50%, #0a0a20 100%); }
+  #whatittook .page-topbar { background: rgba(16,0,32,0.8); }
+
+  /* ===================== QUESTION CARDS ===================== */
+  .questions-content {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .q-card {
+    background: rgba(255,255,255,0.05);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 24px 28px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .q-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+  }
+
+  .q-number {
+    display: inline-block;
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    padding: 3px 12px;
+    border-radius: 30px;
+    margin-bottom: 12px;
+  }
+
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+
+  .ans-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 8px;
+  }
+
+  .ans-gap {
+    min-height: 60px;
+    border-bottom: 1.5px dashed rgba(255,255,255,0.12);
+  }
+
+  .ans-text {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 600px) {
+    .questions-content { padding: 20px 14px 50px; gap: 14px; }
+    .q-card { padding: 18px 18px; }
+    .q-text { font-size: 0.95rem; }
+  }
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -607,9 +694,9 @@
 <div class="anchor-nav">
   <a class="anchor-link" onclick="goTo('home')">🏠 Home</a>
   <a class="anchor-link al-understanding" onclick="goTo('understanding')">💡 Understanding</a>
-  <a class="anchor-link al-transformation" onclick="goTo('transformation')">⚙️ Transformation</a>
   <a class="anchor-link al-sustainability" onclick="goTo('sustainability')">🌱 Sustainability</a>
   <a class="anchor-link al-sdg" onclick="goTo('sdg')">🌍 SDG</a>
+  <a class="anchor-link al-wit" onclick="goTo('whatittook')">🛠️ What It Took</a>
 </div>
 
 <!-- =================== HOME PAGE =================== -->
@@ -697,20 +784,9 @@
 
     <!-- Model Images -->
     <div class="model-section">
-      <div class="section-label">📐 Model Documentation</div>
-      <div class="school-model-grid">
+      <div class="section-label">📸 Model Documentation</div>
+      <div class="school-model-grid" style="grid-template-columns:1fr;max-width:500px;margin:0 auto 36px;">
         <div class="model-card fade-in stagger-4">
-          <div class="card-header">
-            <span class="card-icon">📐</span>
-            <span class="card-title">Blueprint / Plan</span>
-          </div>
-          <div class="model-img-wrap">
-            <!-- ADD YOUR BLUEPRINT IMAGE LINK BELOW (replace the src value) -->
-            <img src="" alt="Blueprint" class="model-img" id="blueprint-img">
-          </div>
-        </div>
-
-        <div class="model-card fade-in stagger-5">
           <div class="card-header">
             <span class="card-icon">🏫</span>
             <span class="card-title">Physical Model</span>
@@ -733,13 +809,6 @@
           <span class="btn-sub">What is energy?</span>
         </span>
       </button>
-      <button class="nav-btn btn-transformation" onclick="goTo('transformation')">
-        <span class="btn-emoji">⚙️</span>
-        <span class="btn-label">
-          Transformation of Energy
-          <span class="btn-sub">How it changes form</span>
-        </span>
-      </button>
       <button class="nav-btn btn-sustainability" onclick="goTo('sustainability')">
         <span class="btn-emoji">🌱</span>
         <span class="btn-label">
@@ -752,6 +821,17 @@
         <span class="btn-label">
           SDG Connection
           <span class="btn-sub">Global goals</span>
+        </span>
+      </button>
+    </div>
+
+    <!-- What It Took wide button -->
+    <div class="wit-wrap fade-in stagger-6">
+      <button class="nav-btn btn-wit" onclick="goTo('whatittook')">
+        <span class="btn-emoji">🛠️</span>
+        <span class="btn-label">
+          What It Took
+          <span class="btn-sub">Behind the scenes</span>
         </span>
       </button>
     </div>
@@ -769,30 +849,18 @@
     <button class="back-btn" onclick="goTo('home')">← Back</button>
     <div class="page-title-bar">💡 Understanding Energy</div>
   </div>
-  <div class="blank-content">
-    <div class="blank-emoji">💡</div>
-    <div class="blank-heading" style="color:#FF6B35;">Understanding Energy</div>
-    <div class="blank-subtext">This page is ready for your research!<br>Add your notes, diagrams, and findings here.</div>
-    <div class="blank-badge">Content Coming Soon</div>
+  <div class="questions-content">
+    <div class="q-card">
+      <div class="q-number" style="background:rgba(255,107,53,0.15);color:#FF6B35;">Q1</div>
+      <div class="q-text">What problem does your project solve?</div>
+      <div class="ans-label">Ans.</div>
+      <div class="ans-text">It solves the problem of cities being polluted and unsustainable.</div>
+    </div>
   </div>
 </div>
 
 
-<!-- =================== TRANSFORMATION =================== -->
-<div id="transformation" class="page inner-page">
-  <div class="orb" style="width:450px;height:450px;background:#00B4D8;top:-120px;left:-120px;"></div>
-  <div class="orb" style="width:300px;height:300px;background:#7B2FBE;bottom:0;right:-50px;animation-delay:3s;"></div>
-  <div class="page-topbar">
-    <button class="back-btn" onclick="goTo('home')">← Back</button>
-    <div class="page-title-bar">⚙️ Transformation of Energy</div>
-  </div>
-  <div class="blank-content">
-    <div class="blank-emoji">⚙️</div>
-    <div class="blank-heading" style="color:#00B4D8;">Transformation of Energy</div>
-    <div class="blank-subtext">This page is ready for your research!<br>Show how energy changes from one form to another.</div>
-    <div class="blank-badge">Content Coming Soon</div>
-  </div>
-</div>
+
 
 
 <!-- =================== SUSTAINABILITY =================== -->
@@ -803,11 +871,19 @@
     <button class="back-btn" onclick="goTo('home')">← Back</button>
     <div class="page-title-bar">🌱 Sustainability</div>
   </div>
-  <div class="blank-content">
-    <div class="blank-emoji">🌱</div>
-    <div class="blank-heading" style="color:#2ECC71;">Sustainability</div>
-    <div class="blank-subtext">This page is ready for your research!<br>Explore how your school model uses sustainable energy.</div>
-    <div class="blank-badge">Content Coming Soon</div>
+  <div class="questions-content">
+    <div class="q-card">
+      <div class="q-number" style="background:rgba(46,204,113,0.15);color:#2ECC71;">Q1</div>
+      <div class="q-text">Is this project created using sustainable resources?</div>
+      <div class="ans-label">Ans.</div>
+      <div class="ans-text">Yes, as we can reuse the materials, and we also reused them for this project.</div>
+    </div>
+    <div class="q-card">
+      <div class="q-number" style="background:rgba(46,204,113,0.15);color:#2ECC71;">Q2</div>
+      <div class="q-text">How was the environment impacted?</div>
+      <div class="ans-label">Ans.</div>
+      <div class="ans-text">The environment is not being impacted negatively as we are recycling, but it is not having any positive impact, so it stays neutral.</div>
+    </div>
   </div>
 </div>
 
@@ -820,13 +896,33 @@
     <button class="back-btn" onclick="goTo('home')">← Back</button>
     <div class="page-title-bar">🌍 SDG Connection</div>
   </div>
+  <div class="questions-content">
+    <div class="q-card">
+      <div class="q-number" style="background:rgba(255,214,0,0.15);color:#FFD600;">Q1</div>
+      <div class="q-text">Which SDG does your project connect to, and how?</div>
+      <div class="ans-label">Ans.</div>
+      <div class="ans-text">It connects to Responsible Consumption and Production, SDG 12, because we recycled. It also connects to SDG 7, Clean and Affordable Energy, because we want to use solar panels which is a renewable source of energy.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- =================== WHAT IT TOOK =================== -->
+<div id="whatittook" class="page inner-page">
+  <div class="orb" style="width:420px;height:420px;background:#7B2FBE;top:-100px;left:-100px;"></div>
+  <div class="orb" style="width:300px;height:300px;background:#0A1628;bottom:0;right:-60px;animation-delay:2s;"></div>
+  <div class="page-topbar">
+    <button class="back-btn" onclick="goTo('home')">← Back</button>
+    <div class="page-title-bar" style="color:#a855f7;">🛠️ What It Took</div>
+  </div>
   <div class="blank-content">
-    <div class="blank-emoji">🌍</div>
-    <div class="blank-heading" style="color:#FFD600;">SDG Connection</div>
-    <div class="blank-subtext">This page is ready for your research!<br>Connect your project to the Sustainable Development Goals.</div>
+    <div class="blank-emoji">🛠️</div>
+    <div class="blank-heading" style="color:#a855f7;">What It Took</div>
+    <div class="blank-subtext">This page is ready for your content!<br>Share the effort, materials and process behind your model.</div>
     <div class="blank-badge">Content Coming Soon</div>
   </div>
 </div>
+
 
 
 <script>
